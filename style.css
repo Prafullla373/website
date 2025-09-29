@@ -1,0 +1,632 @@
+/* ================================================= */
+/* ------------------- GLOBAL STYLES ------------------- */
+/* ================================================= */
+
+:root {
+    --primary-color: #0077b6; /* Deep Blue */
+    --secondary-color: #00b4d8; /* Teal/Light Blue */
+    --accent-color: #ffc300; /* Gold/Yellow for highlights */
+    --text-color: #f0f4f8; /* Light gray for body text */
+    --heading-font: 'Montserrat', sans-serif;
+    --body-font: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--body-font);
+    color: var(--text-color);
+    /* Professional Gradient Background */
+    background: linear-gradient(135deg, #023047 0%, #0077b6 100%); 
+    background-attachment: fixed;
+    line-height: 1.6;
+}
+
+section {
+    padding: 100px 5%;
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
+    font-family: var(--heading-font);
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+h2 {
+    font-size: 2.5em;
+    border-bottom: 3px solid var(--accent-color);
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+/* --- Utility Class for Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: var(--accent-color);
+    color: #023047;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.btn:hover {
+    background-color: #e5b300;
+    transform: translateY(-2px);
+}
+
+
+/* ================================================= */
+/* -------------------- HEADER & NAV ------------------- */
+/* ================================================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: rgba(0, 0, 0, 0.8);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: var(--heading-font);
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.desktop-nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+.desktop-nav a i {
+    margin-right: 5px;
+}
+
+.desktop-nav a:hover {
+    color: var(--secondary-color);
+}
+
+.hamburger-menu {
+    display: none; /* Hidden on desktop */
+    font-size: 2em;
+    cursor: pointer;
+    color: var(--accent-color);
+}
+
+.mobile-nav {
+    display: none; /* Initially hidden */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    flex-direction: column;
+    text-align: center;
+    padding: 10px 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.mobile-nav a {
+    padding: 10px 0;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: background-color 0.3s;
+}
+
+.mobile-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mobile-nav.open {
+    display: flex; /* Shown by JavaScript */
+}
+
+
+/* ================================================= */
+/* -------------------- HOME SECTION ------------------- */
+/* ================================================= */
+
+#home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: left;
+    height: 100vh;
+    padding-top: 50px;
+}
+
+.home-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.home-content {
+    max-width: 500px;
+}
+
+.home-content h1 {
+    font-size: 4em;
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+.home-content h3 {
+    text-align: left;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+.home-content a {
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+/* .home-photo-wrapper {
+    overflow: hidden;
+    width: 350px;
+    height: 350px;
+}
+
+.my-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+    /* Initial state for transition (Photo off-screen right) */
+    /* transform: translateX(100%);
+    opacity: 0;
+    transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 1s ease-out; */
+
+    .home-photo-wrapper {
+    overflow: hidden; /* Keep this to hide parts outside the rounded corners */
+    width: 350px; /* Set a desired width */
+    height: 350px; /* Set a desired height, making it a perfect square */
+    border-radius: 50%; /* Match the border-radius of the image */
+    background-color: rgba(255, 255, 255, 0.1); /* Optional: Helps visualize the wrapper */
+    display: flex; /* Make it a flex container to center the image */
+    justify-content: center;
+    align-items: center;
+}
+
+.my-photo {
+    width: 100%; /* Image fills the entire width of the wrapper */
+    height: 100%; /* Image fills the entire height of the wrapper */
+    object-fit: cover; /* Ensures the image covers the entire area, cropping if necessary */
+    object-position: center; /* Centers the image content within its box */
+    border-radius: 10px; /* Rounded corners for the image itself */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+    /* Initial state for transition (Photo off-screen right) */
+    transform: translateX(100%);
+    opacity: 0;
+    transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                opacity 1s ease-out, 
+                filter 0.3s ease, /* Add filter for potential grayscale effect on hover */
+                transform 0.3s ease; /* Add transform for hover effect */
+    filter: grayscale(0%); /* Initial state for grayscale */
+}
+
+/* Class added by JavaScript to trigger animation */
+.my-photo.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+.my-photo:hover {
+    transform: scale(1.05) translateY(-5px); /* Scales up slightly and moves up 5px */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7); /* Enhance shadow on hover */
+    
+}
+
+/* ================================================= */
+/* -------------------- ABOUT SECTION ------------------ */
+/* ================================================= */
+
+#about {
+    min-height: auto;
+    padding-bottom: 100px;
+}
+
+.about-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.about-text {
+    flex: 2;
+    text-align: left;
+    line-height: 1.8;
+}
+
+.about-text p {
+    margin-bottom: 15px;
+}
+
+.about-photo-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.circular-photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%; /* Makes the image circular */
+    object-fit: cover;
+    border: 5px solid var(--accent-color);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+.circular-photo:hover {
+    /* Scales the image up by 3% */
+    transform: scale(1.03); 
+    /* Changes the border to the secondary color */
+    border-color: var(--secondary-color); 
+    /* Increases the shadow depth for a more lifted look */
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.7); 
+}
+
+/* ================================================= */
+/* -------------------- SKILLS SECTION ----------------- */
+/* ================================================= */
+
+.skills-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.skill-category {
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.skill-category:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.skill-category h3 {
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    color: var(--secondary-color);
+}
+
+.skill-list .skill-item {
+    margin: 10px 0;
+    padding: 8px 10px;
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    font-weight: 300;
+}
+
+/* --- Simplified Circular Progress Bar Styles (Conceptual) --- */
+.circular-progress-wrapper {
+    margin-top: 30px;
+    position: relative;
+    display: inline-block;
+}
+
+.circular-progress {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    /* Note: The percentage (e.g., 85%) needs to be manually set or dynamically calculated by JS */
+    background: conic-gradient(var(--accent-color) 85%, #444 85%); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.circular-progress::before {
+    content: '';
+    width: 90px;
+    height: 90px;
+    background-color: #023047;
+    border-radius: 50%;
+    position: absolute;
+    z-index: 1;
+}
+
+.progress-text {
+    position: relative;
+    z-index: 2;
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+
+/* ================================================= */
+/* -------------------- PROJECTS SECTION --------------- */
+/* ================================================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.project-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 10px;
+    border-left: 5px solid var(--secondary-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s, background-color 0.3s, border-left-color 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    background-color: rgba(255, 255, 255, 0.1);
+    border-left-color: var(--accent-color);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.project-card h3 {
+    text-align: left;
+    margin-bottom: 5px;
+    color: var(--accent-color);
+    font-size: 1.6em;
+}
+
+.project-title {
+    color: var(--secondary-color);
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.project-description {
+    margin-bottom: 20px;
+    font-size: 0.95em;
+}
+
+.project-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.project-link i {
+    margin-left: 5px;
+    transition: margin-left 0.3s;
+}
+
+.project-link:hover i {
+    margin-left: 10px;
+}
+
+
+/* ================================================= */
+/* -------------------- CONTACT SECTION ---------------- */
+/* ================================================= */
+
+.contact-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 50px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-bottom: 150px;
+}
+
+.contact-form {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.contact-form p {
+    margin-bottom: 20px;
+    color: var(--secondary-color);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    background-color: rgba(0, 0, 0, 0.4);
+    color: var(--text-color);
+    font-family: var(--body-font);
+    font-size: 1em;
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+/* Social Links Niche (Fixed Left Corner) */
+.social-links-niche {
+    position: fixed;
+    bottom: 0;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    z-index: 990;
+    padding-bottom: 10px;
+}
+
+.social-links-niche a {
+    color: var(--accent-color);
+    margin-top: 15px;
+    transition: transform 0.3s, color 0.3s;
+}
+
+.social-links-niche a:hover {
+    color: var(--secondary-color);
+    transform: translateY(-3px);
+}
+
+
+/* ================================================= */
+/* -------------------- FOOTER ---------------------- */
+/* ================================================= */
+
+footer {
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 20px 5%;
+    text-align: center;
+    color: var(--text-color);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-content p {
+    font-size: 0.9em;
+    color: #999;
+}
+
+.back-to-top {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+    padding: 5px 10px;
+    border: 2px solid var(--accent-color);
+    border-radius: 5px;
+}
+
+.back-to-top:hover {
+    color: #023047;
+    background-color: var(--accent-color);
+}
+
+
+/* ================================================= */
+/* -------------------- MEDIA QUERIES ------------------ */
+/* ================================================= */
+
+/* Tablet and Mobile Layout Adjustments (max-width: 992px) */
+@media (max-width: 992px) {
+    
+    section {
+        padding: 80px 3%;
+    }
+
+    /* Home Section Adjustment */
+    .home-container {
+        flex-direction: column-reverse; /* Photo on top in portrait mobile */
+        text-align: center;
+    }
+    .home-content {
+        text-align: center;
+    }
+    .home-content h1, .home-content h3 {
+        text-align: center;
+    }
+    .home-photo-wrapper {
+        margin-bottom: 40px;
+    }
+    
+    /* About Section Adjustment */
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-text {
+        text-align: center;
+    }
+    
+    /* Skills Section Adjustment */
+    .skills-container {
+        gap: 30px;
+    }
+}
+
+/* Mobile Specific Adjustments (max-width: 768px) */
+@media (max-width: 768px) {
+    
+    /* Navigation Toggle */
+    .desktop-nav {
+        display: none; /* Hide desktop links */
+    }
+    .hamburger-menu {
+        display: block; /* Show hamburger icon */
+    }
+
+    /* Home Content Font Size */
+    .home-content h1 {
+        font-size: 3em;
+    }
+    
+    /* Social Niche Adjustments (Move to bottom center) */
+    .social-links-niche {
+        left: 50%;
+        transform: translateX(-50%);
+        flex-direction: row;
+        gap: 20px;
+        bottom: 5px;
+        background-color: rgba(0, 0, 0, 0.8);
+        padding: 10px 20px;
+        border-radius: 10px 10px 0 0;
+    }
+    .social-links-niche a {
+        margin-top: 0;
+    }
+
+    /* Footer Adjustment */
+    .footer-content {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

@@ -1,0 +1,114 @@
+/* ================================================= */
+/* ---------------- project-style.css ---------------- */
+/* ================================================= */
+
+/* Project Details Section Styling */
+#project-details {
+    /* Existing portfolio CSS se background aur colors inherit honge */
+    padding: 100px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+.project-page-title {
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 3em;
+}
+
+.detail-description-container {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 50px;
+    line-height: 1.8;
+}
+
+.detail-description-container p {
+    margin-bottom: 15px;
+}
+
+/* Action Buttons Styling */
+.detail-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap; /* Mobile responsiveness ke liye */
+}
+
+.secondary-btn {
+    background-color: transparent;
+    border: 2px solid var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+.secondary-btn:hover {
+    background-color: var(--secondary-color);
+    color: #023047;
+    transform: translateY(-2px);
+}
+
+/* ================================================= */
+/* ---------------- Image Gallery (Horizontal) ---------------- */
+/* ================================================= */
+
+.image-gallery-wrapper h3 {
+    text-align: left;
+    margin-bottom: 20px;
+    color: var(--accent-color);
+    font-size: 1.8em;
+    border-bottom: 2px solid var(--accent-color);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.horizontal-scroll-gallery {
+    display: flex;
+    overflow-x: scroll; /* Horizontal scrolling enable karta hai */
+    gap: 20px;
+    padding: 10px 0;
+    -webkit-overflow-scrolling: touch; /* iOS smooth scrolling ke liye */
+    
+    /* Scrollbar style (optional) */
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-color) rgba(255, 255, 255, 0.1);
+}
+
+.horizontal-scroll-gallery img {
+    width: auto;
+    height: 350px; /* Images ki height fix karein */
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    /* Images ko shrink hone se rokna */
+    flex-shrink: 0; 
+    transition: transform 0.3s;
+}
+
+.horizontal-scroll-gallery img:hover {
+    transform: scale(1.03); /* Hover effect */
+}
+
+/* ================================================= */
+/* ---------------- Mobile Responsiveness ---------------- */
+/* ================================================= */
+
+@media (max-width: 768px) {
+    .project-page-title {
+        font-size: 2em;
+        text-align: center;
+    }
+    .horizontal-scroll-gallery img {
+        height: 250px; /* Mobile par height kam karein */
+    }
+    .detail-actions {
+        /* Mobile par buttons ko full width dein */
+        flex-direction: column;
+        gap: 10px;
+    }
+    .detail-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
